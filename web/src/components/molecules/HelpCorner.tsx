@@ -15,11 +15,18 @@ export function HelpCorner({ align = "end" }: { align?: "start" | "end" }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const supportId = `${useId()}-support`;
 
   useEffect(() => {
-    if (open) panel.current?.focus();
+    if (!open) return;
+    const background = Array.from(document.body.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement && child !== backdrop.current && !child.inert,
+    );
+    background.forEach((child) => { child.inert = true; });
+    panel.current?.focus();
+    return () => background.forEach((child) => { child.inert = false; });
   }, [open]);
 
   function close() {
@@ -48,6 +55,7 @@ export function HelpCorner({ align = "end" }: { align?: "start" | "end" }) {
         Need help?{" "}
         <TextButton
           ref={trigger}
+          aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={open ? supportId : undefined}
           onClick={() => setOpen((shown) => !shown)}
@@ -57,6 +65,7 @@ export function HelpCorner({ align = "end" }: { align?: "start" | "end" }) {
       </p>
       {open && createPortal(
         <div
+          ref={backdrop}
           className={styles.backdrop}
           onPointerDown={(event) => {
             if (event.target === event.currentTarget) close();

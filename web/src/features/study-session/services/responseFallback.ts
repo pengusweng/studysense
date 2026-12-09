@@ -9,6 +9,7 @@ import type { ResponseDecision } from "./responseService";
  */
 export function fallbackResponse(checkIn: CheckInState, correction?: Correction): ResponseDecision {
   if (correction === "fine") return { kind: "silent", reason: "flow" };
+  if (correction === "organize") return { kind: "support", category: "organize" };
   if (correction || checkIn === "swamped") return { kind: "support" };
   if (checkIn === "focused") return { kind: "silent", reason: "flow" };
   if (checkIn === "unasked") return { kind: "silent", reason: "abstain" };

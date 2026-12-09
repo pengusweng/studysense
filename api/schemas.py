@@ -10,7 +10,7 @@ SupportId = Literal["steps", "break", "shorter", "lighter"]
 AcademicNeed = Literal["understand", "apply", "remember", "organize", "energy", "workload", "unsure", "other"]
 CheckInOutcome = Literal["focused", "swamped", "skipped", "dismissed", "no_response"]
 CheckInState = Literal["unasked", "focused", "swamped", "skipped", "dismissed", "no_response"]
-Correction = Literal["fine", "more", "other"]
+Correction = Literal["fine", "more", "other", "organize"]
 FeedbackAction = Literal["accept", "dismiss", "correct"]
 
 ISO_DATE = r"^\d{4}-\d{2}-\d{2}$"

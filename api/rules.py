@@ -38,6 +38,9 @@ def choose_response(request: ResponseRequest) -> ResponseDecision:
     # Historical data are never used to select this category.
     if request.academic_need is not None:
         return Support(category=request.academic_need)
+    # An explicit correction to task planning is a current request, not affect inference.
+    if request.correction == "organize":
+        return Support(category="organize")
     if request.check_in == "focused":
         return Silent(reason="flow")
     if request.check_in in ("skipped", "dismissed", "no_response"):

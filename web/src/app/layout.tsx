@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nanum_Pen_Script, Red_Hat_Mono, Schibsted_Grotesk } from "next/font/google";
+import { SYNTHETIC_DEMO, SYNTHETIC_SOURCE } from "@/lib/demoMode";
 import "./globals.css";
 
 const print = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-print", display: "swap" });
@@ -8,7 +9,7 @@ const hand = Nanum_Pen_Script({ subsets: ["latin"], weight: "400", variable: "--
 
 export const metadata: Metadata = {
   title: "StudySense: the data is a lead, you write the conclusion",
-  description:
+  description: SYNTHETIC_DEMO ? SYNTHETIC_SOURCE :
     "A non-clinical study companion for university students. It reads wearable data as evidence, asks before it assumes, and can choose to stay quiet.",
 };
 

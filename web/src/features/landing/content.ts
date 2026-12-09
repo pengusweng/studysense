@@ -5,7 +5,12 @@ export { PROFILES } from "@/lib/profiles";
  * One real participant-day from the SSAQS dataset (etl/data/raw/SSAQS dataset/1, 2025-02-24).
  * Values computed from the raw CSVs: steps summed, RMSSD averaged over valid 5-minute windows.
  */
-export const DEMO_DAY = {
+export const DEMO_DAY = process.env.NEXT_PUBLIC_STUDYSENSE_SYNTHETIC_DEMO === "1" ? {
+  source: "Synthetic Student 1",
+  date: "Tue 24 Nov 2026",
+  dateTime: "2026-11-24",
+  rows: [] as LogRow[],
+} : {
   source: "SSAQS · participant 01",
   date: "Mon 24 Feb 2025",
   dateTime: "2025-02-24",

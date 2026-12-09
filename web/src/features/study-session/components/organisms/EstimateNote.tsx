@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { TextButton } from "@/components/atoms/TextButton";
 import { ESTIMATE_LEAD, ESTIMATE_MISSING, ESTIMATE_MODEL, ESTIMATE_SOURCE } from "@/lib/estimateExplanation";
 import { profileByCode } from "@/lib/profiles";
+import { SYNTHETIC_DEMO } from "@/lib/demoMode";
 import { ProfileMark } from "../atoms/ProfileMark";
 import type { EstimateView } from "../../types";
 import styles from "./EstimateNote.module.css";
@@ -13,6 +14,7 @@ type Props = { view: EstimateView };
 type Copy = { statement: ReactNode; hedge?: string; explain?: "estimate" | "missing" };
 
 function copyFor(view: EstimateView): Copy {
+  const example = SYNTHETIC_DEMO ? "synthetic example" : "replayed day";
   switch (view.kind) {
     case "loading":
       return { statement: "Preparing the estimate…" };
@@ -26,21 +28,25 @@ function copyFor(view: EstimateView): Copy {
       };
     case "missing":
       return {
-        statement: "The replayed day can’t be placed in a profile.",
-        hedge: "Too little of it was recorded, so StudySense won’t guess. You can study and ask for help as usual.",
+        statement: `The ${example} can’t be placed in a profile.`,
+        hedge: SYNTHETIC_DEMO
+          ? "Too many inputs are missing for an estimate. You can still study and ask for help."
+          : "Too little of it was recorded, so StudySense won’t guess. You can study and ask for help as usual.",
         explain: "missing",
       };
     case "estimate": {
       const name = <strong>{profileByCode(view.profile).name.toLowerCase()}</strong>;
       return view.certainty === "confident"
         ? {
-            statement: <>The replayed day suggests {name}.</>,
-            hedge: "An estimate for one recorded day, not how you feel right now.",
+            statement: <>The {example} suggests {name}.</>,
+            hedge: "The estimate describes the example only. You can correct or ignore it.",
             explain: "estimate",
           }
         : {
-            statement: <>The replayed day may suggest {name}.</>,
-            hedge: "It’s a rough guess, so StudySense won’t prompt you or change anything because of it.",
+            statement: "Prediction uncertain",
+            hedge: SYNTHETIC_DEMO
+              ? "The model deferred the estimate for this synthetic example. You can keep studying or ask for help when you want it."
+              : "There is not enough confidence to assign a reliable profile. This concerns one recorded day, not how you feel right now. StudySense won’t prompt you or change anything because of it.",
             explain: "estimate",
           };
     }
@@ -64,14 +70,15 @@ export function EstimateNote({ view }: Props) {
   }, [open]);
 
   // Which record was replayed is said once, in the demo footnote under Start; here only what the model gave.
-  const provenance = view.kind === "estimate" ? [view.profile, "model estimate"] : null;
+  const uncertain = view.kind === "estimate" && view.certainty === "uncertain";
+  const provenance = view.kind === "estimate" && view.certainty === "confident" ? [view.profile, "model estimate"] : null;
 
   return (
     <section className={styles.estimate} data-kind={view.kind} aria-labelledby={`${id}-title`} aria-busy={view.kind === "loading"}>
       <div className={styles.row}>
         {view.kind !== "unavailable" && (
           <ProfileMark
-            profile={view.kind === "estimate" ? view.profile : undefined}
+            profile={view.kind === "estimate" && view.certainty === "confident" ? view.profile : undefined}
             certainty={view.kind === "estimate" ? view.certainty : undefined}
           />
         )}
@@ -94,7 +101,7 @@ export function EstimateNote({ view }: Props) {
               aria-controls={`${id}-why`}
               onClick={() => setOpen((o) => !o)}
             >
-              How the estimate works
+              {uncertain ? "View research details" : "How the estimate works"}
             </TextButton>
           )}
         </div>
@@ -107,7 +114,7 @@ export function EstimateNote({ view }: Props) {
           className={styles.panel}
           tabIndex={-1}
           role="region"
-          aria-label="How the estimate works"
+          aria-label={uncertain ? "Research details" : "How the estimate works"}
           onKeyDown={(e) => {
             if (e.key !== "Escape") return;
             setOpen(false);
@@ -115,6 +122,13 @@ export function EstimateNote({ view }: Props) {
           }}
         >
           <p>{ESTIMATE_SOURCE}</p>
+          {view.kind === "estimate" && view.certainty === "uncertain" && (
+            <p>
+              Candidate profile: {view.profile} ({profileByCode(view.profile).name.toLowerCase()}).{" "}
+              {SYNTHETIC_DEMO ? "The model deferred this candidate under the research confidence policy."
+                : "This is an uncertain historical-record candidate, not an accepted prediction and not your current state."}
+            </p>
+          )}
           <p>{copy.explain === "estimate" ? ESTIMATE_MODEL : ESTIMATE_MISSING}</p>
           <p>{ESTIMATE_LEAD}</p>
         </div>

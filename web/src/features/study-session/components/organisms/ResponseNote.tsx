@@ -20,6 +20,7 @@ const CORRECTIONS: { id: Correction; label: string }[] = [
   { id: "fine", label: "I’m fine, just busy." },
   { id: "more", label: "It’s more than this." },
   { id: "other", label: "Something else is going on." },
+  { id: "organize", label: "Help me organize my tasks" },
 ];
 
 type Props = {
