@@ -131,7 +131,7 @@ test("catalog outage ends loading and leaves support available", async ({ page }
   await verifySupport(page);
 });
 
-test("focused check-in stays quiet, and explicit assistance still works", async ({ page }) => {
+test("focused check-in stays quiet, and explicit assistance still works", async ({ page }, info) => {
   const events: string[] = [];
   page.on("request", request => { if (request.url().endsWith("/api/events")) events.push(request.url()); });
   await openSession(page, true);
@@ -144,6 +144,7 @@ test("focused check-in stays quiet, and explicit assistance still works", async 
   await checkIn.getByRole("button", { name: "Answer", exact: true }).click();
   expect(await (await response).json()).toEqual({ kind: "silent", reason: "flow" });
   await expect(page.getByText(/will stay quiet for the rest/)).toBeVisible();
+  await page.screenshot({ path: info.outputPath("focused-check-in.png"), animations: "disabled" });
   await page.getByRole("button", { name: "Resume" }).click();
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(checkIn).toHaveCount(0);

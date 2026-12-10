@@ -23,10 +23,10 @@ export function HeroSpread({ answer, outcome, onAnswer, onReset }: Props) {
         <span>{DEMO_DAY.source}</span>
         <time dateTime={DEMO_DAY.dateTime}>{DEMO_DAY.date}</time>
       </div>
-      <p className={`${styles.provenanceNote} ${t.log} ${t.pencil}`}>Replayed from the dataset. Not live, not you.</p>
+      <p className={`${styles.provenanceNote} ${t.log} ${t.pencil}`}>Simulated for this preview.</p>
 
-      <h2 className={styles.logTitle}>Everything the wearable recorded about that Monday</h2>
-      <LogTable rows={DEMO_DAY.rows} label="Recorded values" noteDelay={1500} />
+      <h2 className={styles.logTitle}>Daily features for this example</h2>
+      <LogTable rows={DEMO_DAY.rows} label="Simulated values" />
 
       {/* On wide screens the readings sit opposite the check-in; on phones they move next to it (see below). */}
       <Readings readings={READINGS} ruledOut={outcome.ruledOut} className={styles.readingsWide} />

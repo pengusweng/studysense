@@ -59,6 +59,10 @@ def test_correction_other_opens_options():
     assert run(check_in="swamped", correction="other") == {"kind": "support"}
 
 
+def test_correction_organize_routes_to_organize_support():
+    assert run(check_in="swamped", correction="organize") == {"kind": "support", "category": "organize"}
+
+
 def test_correction_more_offers_undismissed_option():
     assert run(check_in="swamped", correction="more") == {"kind": "offer", "suggestion": "lighter", "basis": "correction"}
     history = [{"suggestion": "lighter", "action": "dismiss"}]
