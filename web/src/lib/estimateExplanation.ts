@@ -1,8 +1,10 @@
+import { SYNTHETIC_DEMO, SYNTHETIC_SOURCE } from "./demoMode";
+
 /**
  * Why the estimate is tentative and what the student can do about it (docs/AGENTS.md §6, §8). Shared by the
  * session's estimate note and Preferences, so both say the same thing.
  */
-export const ESTIMATE_SOURCE =
+export const ESTIMATE_SOURCE = SYNTHETIC_DEMO ? SYNTHETIC_SOURCE :
   "It comes from one recorded day of another student’s Fitbit data in the SSAQS dataset, replayed for the demo. Nothing is measured from you.";
 
 export const ESTIMATE_MODEL =

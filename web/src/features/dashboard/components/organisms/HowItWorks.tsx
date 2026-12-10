@@ -2,10 +2,11 @@
 
 import type { RefObject } from "react";
 import { TextButton } from "@/components/atoms/TextButton";
+import { SYNTHETIC_DEMO } from "@/lib/demoMode";
 import styles from "./HowItWorks.module.css";
 
 const STEPS = [
-  "A recorded SSAQS day is replayed in place of a watch.",
+  SYNTHETIC_DEMO ? "The demo uses a synthetic example. Nothing is measured from you." : "A recorded SSAQS day is replayed in place of a watch.",
   "Before you start, you may see a tentative daily estimate.",
   "At a natural pause, it may ask one optional question.",
   "Or it stays quiet. Skipping and silence are both fine.",

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { TextButton } from "@/components/atoms/TextButton";
 import { LogTable, type LogRow } from "@/components/molecules/LogTable";
+import { SYNTHETIC_DEMO } from "@/lib/demoMode";
 import styles from "./Preferences.module.css";
 
 /** Kinds of thing kept, never their values (docs/AGENTS.md §6: no feedback history or sensitive values shown). */
@@ -12,7 +13,7 @@ const KEPT: LogRow[] = [
   { label: "Preferences", value: "the choices on this page" },
   { label: "Check-in", value: "this session’s answer, if any" },
   { label: "Feedback", value: "what you did with each suggestion" },
-  { label: "Demo record", value: "the replayed day you chose" },
+  { label: "Demo record", value: SYNTHETIC_DEMO ? "the synthetic example you chose" : "the replayed day you chose" },
 ];
 
 type Props = {
@@ -51,8 +52,9 @@ export function PrivacySection({ storageOk, cleared, onClear }: Props) {
         {storageOk
           ? "This visit keeps a few things in this browser tab, so the demo can follow your choices. They go when you close the tab."
           : "Your browser isn’t letting StudySense keep anything, so your choices last for this page only."}{" "}
-        This version does not send new check-in answers or suggestion feedback to the server.
-        Previous versions may have stored events on the server; clearing this browser does not remove those older records.
+        The response service uses check-in answers and relevant feedback for immediate decisions. Research event
+        collection is off. {SYNTHETIC_DEMO ? "The synthetic demo’s response service runs on this computer."
+          : "Previous versions may have stored events on the server; clearing this browser does not remove those older records."}
       </p>
       <LogTable rows={KEPT} label="What this visit keeps" />
 

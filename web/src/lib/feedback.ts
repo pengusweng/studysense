@@ -4,10 +4,10 @@ import { createSessionValue } from "./sessionValue";
 /**
  * What the student did with each suggestion this visit (issue #7). The next suggestion reads it, so a dismissed
  * one isn't offered again and an accepted one comes first. It informs response selection only: nothing is
- * retrained and nothing is learned. Kept apart from the SSAQS data, for this visit only; when the student agreed
- * to check-ins, each entry is also sent to the API's event log (lib/eventLog.ts).
+ * retrained and nothing is learned. Kept apart from the SSAQS data, for this visit only.
+ * Server event collection is disabled pending privacy review (lib/eventLog.ts).
  */
-export type Correction = "fine" | "more" | "other";
+export type Correction = "fine" | "more" | "other" | "organize";
 export type FeedbackAction = "accept" | "dismiss" | "correct";
 export type FeedbackEntry = { suggestion: SupportId; action: FeedbackAction; correction?: Correction };
 

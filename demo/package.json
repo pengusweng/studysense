@@ -1,0 +1,10 @@
+{
+  "name": "studysense-synthetic-demo",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --config=playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.0"
+  }
+}

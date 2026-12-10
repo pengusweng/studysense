@@ -16,6 +16,10 @@ test("'fine, just busy' and focused preserve flow", () => {
   assert.deepEqual(fallbackResponse("focused"), { kind: "silent", reason: "flow" });
 });
 
+test("a request to organize tasks keeps the chosen category when the service is unavailable", () => {
+  assert.deepEqual(fallbackResponse("swamped", "organize"), { kind: "support", category: "organize" });
+});
+
 test("declined and unasked stay quiet", () => {
   for (const checkIn of ["skipped", "dismissed", "no_response"] as const) {
     assert.deepEqual(fallbackResponse(checkIn), { kind: "silent", reason: "declined" });

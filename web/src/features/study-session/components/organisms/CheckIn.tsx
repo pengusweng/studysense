@@ -118,7 +118,7 @@ export const CheckIn = forwardRef<CheckInHandle, Props>(function CheckIn(
     }
   }
 
-  /** Kept in this visit's feedback, and logged when the student agreed to check-ins. */
+  /** Kept in this visit's feedback for the next response decision. */
   function feedback(entry: FeedbackEntry) {
     recordFeedback(entry);
     logEvent(record, { kind: "feedback", ...entry });
@@ -218,7 +218,7 @@ export const CheckIn = forwardRef<CheckInHandle, Props>(function CheckIn(
       >
         <AnswerList
           question={moment === "end" ? "How did studying go?" : "How is studying going?"}
-          hint="Optional. Your answer stays in this browser visit; it is not used to infer your emotions."
+          hint="Optional. Your answer guides the immediate response. Research event collection is off."
           options={ANSWERS}
           value={pick}
           onChange={setPick}

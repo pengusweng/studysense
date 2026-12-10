@@ -1,4 +1,5 @@
 import { createSessionValue } from "./sessionValue";
+import { SYNTHETIC_DEMO } from "./demoMode";
 
 /** Which recorded SSAQS participant-day the demo replays. Chosen with a demo control, never by a device. */
 export type DemoRecord = { participant: number; date: string };
@@ -9,7 +10,9 @@ export type DemoDays = Record<number, readonly string[]>;
 /** Whether the selected demo record can be replayed. */
 export type RecordCheck = "checking" | "available" | "unavailable";
 
-export const DEFAULT_DEMO_RECORD: DemoRecord = { participant: 1, date: "2025-02-24" };
+export const DEFAULT_DEMO_RECORD: DemoRecord = SYNTHETIC_DEMO
+  ? { participant: 901, date: "2026-11-24" }
+  : { participant: 1, date: "2025-02-24" };
 
 function parse(raw: unknown): DemoRecord | null {
   if (typeof raw !== "object" || raw === null) return null;
@@ -31,7 +34,8 @@ export function formatRecordDate(iso: string): string {
   return `${part({ weekday: "short" })} ${d} ${part({ month: "short" })} ${y}`;
 }
 
-/** "participant 01" */
+/** Display labels for the synthetic demo and the historical replay. */
 export function formatParticipant(n: number): string {
+  if (SYNTHETIC_DEMO) return `Synthetic Student ${n - 900}`;
   return `participant ${String(n).padStart(2, "0")}`;
 }

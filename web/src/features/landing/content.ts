@@ -1,20 +1,16 @@
 import type { CheckInAnswer, LogRow, Outcome, Reading } from "./types";
 export { PROFILES } from "@/lib/profiles";
 
-/**
- * One real participant-day from the SSAQS dataset (etl/data/raw/SSAQS dataset/1, 2025-02-24).
- * Values computed from the raw CSVs: steps summed, RMSSD averaged over valid 5-minute windows.
- */
+/** Illustrative values from synthetic example 901 in the demo fixture. */
 export const DEMO_DAY = {
-  source: "SSAQS · participant 01",
-  date: "Mon 24 Feb 2025",
-  dateTime: "2025-02-24",
+  source: "Synthetic example",
+  date: "Tue 24 Nov 2026",
+  dateTime: "2026-11-24",
   rows: [
-    { label: "Sleep score", value: "85 / 100" },
-    { label: "Deep sleep", value: "78 min" },
-    { label: "Steps", value: "4,875" },
-    { label: "Heart-rate variability (RMSSD)", value: "71.4 ms" },
-    { label: "Fitbit stress score", value: "71", handNote: "higher is calmer!", highlight: true },
+    { label: "Sleep score", value: "82 / 100" },
+    { label: "Deep sleep", value: "75 min" },
+    { label: "Steps", value: "8,500" },
+    { label: "Heart-rate variability (RMSSD)", value: "48.0 ms" },
   ] satisfies LogRow[],
 };
 

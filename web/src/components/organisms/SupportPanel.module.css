@@ -58,5 +58,10 @@
   background: var(--paper-raised);
 }
 
+/* Give each option and action its own scroll space when a sticky row would cover the list. */
+@media (max-width: 380px), (max-height: 400px) {
+  .actions { position: static; }
+}
+
 @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
 @keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
