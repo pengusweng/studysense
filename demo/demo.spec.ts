@@ -33,7 +33,8 @@ test('synthetic-only study session and student-directed support', async ({ page 
   expect(noteText).not.toContain('Mon 24 Feb 2025');
 
   // Screenshot 1: Synthetic study session screen
-  await page.screenshot({ path: info.outputPath('synthetic-study-session.png'), fullPage: true });
+  await expect(page.getByRole('heading', { name: 'Prediction uncertain' })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('synthetic-study-session.png'), fullPage: true, animations: 'disabled' });
 
   // 2. Inspect "About demo mode" disclosure panel
   await page.getByRole('button', { name: 'What does this mean?' }).click();
@@ -64,7 +65,7 @@ test('synthetic-only study session and student-directed support', async ({ page 
   await page.getByRole('button', { name: 'Ask for support' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await page.screenshot({ path: info.outputPath('support-dialog.png') });
+  await page.screenshot({ path: info.outputPath('support-dialog.png'), animations: 'disabled' });
 
   // 5. Select "Remembering information"
   await dialog.getByRole('button', { name: 'Remembering information', exact: true }).click();
@@ -80,7 +81,7 @@ test('synthetic-only study session and student-directed support', async ({ page 
   await recallBtn.click();
   const responseText = dialog.locator('p[aria-live="polite"]');
   await expect(responseText).toHaveText('Try recalling the main points without looking. Then check your notes to see what you missed.');
-  await page.screenshot({ path: info.outputPath('strategy-selected.png') });
+  await page.screenshot({ path: info.outputPath('strategy-selected.png'), animations: 'disabled' });
 
   // 8. Confirm student autonomy & non-clinical boundaries
   const dialogContent = await dialog.innerText();

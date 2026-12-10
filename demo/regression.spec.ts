@@ -63,7 +63,8 @@ for (const [width, height] of [[1440, 900], [1366, 768], [900, 500], [375, 667],
     await expect(page.getByRole("heading", { name: "Session ended." })).toBeVisible();
     await verifySupport(page);
     await page.getByRole("button", { name: "Ask for support" }).click();
-    await page.screenshot({ path: info.outputPath("support-dialog.png") });
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.screenshot({ path: info.outputPath("support-dialog.png"), animations: "disabled" });
     await page.keyboard.press("Escape");
     await page.getByRole("link", { name: "Back to the Dashboard" }).click();
     await expect(page).toHaveURL(/\/dashboard$/);
@@ -206,7 +207,16 @@ for (const zoom of [2, 4]) {
       console.log(`Native zoom ${zoom * 100}%: ${viewport.width} × ${viewport.height} CSS pixels, DPR ${viewport.ratio}`);
       await verifySupport(page);
       await page.getByRole("button", { name: "Ask for support" }).click();
-      await page.screenshot({ path: info.outputPath("native-zoom-support.png") });
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.getByRole("list").getByRole("button")).toHaveCount(8);
+      for (const option of await dialog.getByRole("list").getByRole("button").all()) {
+        await option.click();
+        await expect(option).toHaveAttribute("aria-pressed", "true");
+      }
+      const exit = dialog.getByRole("button", { name: "Return to studying" });
+      await exit.focus();
+      await expect(exit).toBeInViewport();
+      await page.screenshot({ path: info.outputPath("native-zoom-support.png"), animations: "disabled" });
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Start studying" }).click();
       await page.getByRole("button", { name: "Pause" }).click();
